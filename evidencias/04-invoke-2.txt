@@ -1,0 +1,15 @@
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Local image is up-to-date
+Using local image: public.ecr.aws/lambda/python:3.12-rapid-x86_64.
+
+Mounting C:\serverless-guia-transporte\.aws-sam\build\GuiaTransporteFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 9e2663d06d3f8f81ae0dc06459178add0f104065a31210a6b782e21a3b34024f
+START RequestId: ed3179de-0796-4137-a95d-a58a12dfd0f7 Version: $LATEST
+END RequestId: ed3179de-0796-4137-a95d-a58a12dfd0f7
+REPORT RequestId: ed3179de-0796-4137-a95d-a58a12dfd0f7	Init Duration: 0.21 ms	Duration: 225.29 ms	Billed Duration: 226 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+{"statusCode": 201, "headers": {"Content-Type": "application/json"}, "body": "{\"guia\": \"G-R-001\", \"requisicaoId\": \"R-001\", \"hospital\": \"H-Recife\", \"bolsas\": [\"O-NEG-0142\"], \"totalBolsas\": 1, \"geradaEm\": \"2026-11-26T03:24:20.852223+00:00\", \"invocacaoNesteAmbiente\": 1, \"ambienteId\": \"cb36fa36-447e-458d-96cb-25f9df096a44\"}"}
+
+real	0m15.899s
+user	0m0.015s
+sys	0m0.031s

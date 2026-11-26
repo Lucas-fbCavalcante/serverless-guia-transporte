@@ -1,0 +1,17 @@
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Local image was not found.
+Removing rapid images for repo public.ecr.aws/sam/emulation-python3.12
+Building image................................
+Using local image: public.ecr.aws/lambda/python:3.12-rapid-x86_64.
+
+Mounting C:\serverless-guia-transporte\.aws-sam\build\GuiaTransporteFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: e74c15969244a1f48a8f963724650e0281d0b91f0bbb193c46fac145b04aa42b
+START RequestId: f254f0cf-6511-45bf-8ffb-2833584bdf94 Version: $LATEST
+END RequestId: f254f0cf-6511-45bf-8ffb-2833584bdf94
+REPORT RequestId: f254f0cf-6511-45bf-8ffb-2833584bdf94	Init Duration: 0.06 ms	Duration: 162.79 ms	Billed Duration: 163 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+{"statusCode": 201, "headers": {"Content-Type": "application/json"}, "body": "{\"guia\": \"G-R-001\", \"requisicaoId\": \"R-001\", \"hospital\": \"H-Recife\", \"bolsas\": [\"O-NEG-0142\"], \"totalBolsas\": 1, \"geradaEm\": \"2026-11-26T03:19:47.302218+00:00\", \"invocacaoNesteAmbiente\": 1, \"ambienteId\": \"d0fb1098-8d71-4f5c-9828-48af6343f281\"}"}
+
+real	0m36.216s
+user	0m0.015s
+sys	0m0.031s

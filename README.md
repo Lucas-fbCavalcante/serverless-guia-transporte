@@ -1,8 +1,8 @@
-﻿# Hemobit · Função serverless da guia de transporte
+# Hemobit · Função serverless da guia de transporte
 
 Atividade individual 1 · Serverless · Infraestrutura de Software · ADS · CESAR School · 2026.2
 
-**Aluno:** Lucas Felipe Barreto Cavalcante · **Grupo:** 5
+**Aluno:** Lucas Felipe Barreto Cavalcante
 
 Uma função HTTP (AWS Lambda, rodando no meu computador com o AWS SAM CLI) que recebe uma requisição do Hemobit e devolve a **guia de transporte**. No enunciado o sistema aparece como "Rota Vital"; o nome atual da aplicação do grupo é Hemobit ([repositório do projeto](https://github.com/brenocrruz/projeto-hemobit)).
 
@@ -12,10 +12,10 @@ Uma função HTTP (AWS Lambda, rodando no meu computador com o AWS SAM CLI) que 
 
 | Item | Versão usada |
 |---|---|
-| Sistema | <<PREENCHER: Windows 11 + Git Bash (ou WSL)>> |
-| Docker Desktop | <<PREENCHER: saída de `docker --version`>> |
-| AWS SAM CLI | <<PREENCHER: saída de `sam --version`>> |
-| Python da função | 3.12 (runtime `python3.12` do Lambda) |
+| Sistema | Windows + Git Bash (terminal do VS Code) |
+| Docker Desktop | Docker version 29.9.3, build 5457199 |
+| AWS SAM CLI | SAM CLI, version 1.174.1 |
+| Python da função | 3.12 (runtime `python3.12` do Lambda, dentro do container). |
 
 ## O que a função faz
 
@@ -67,7 +67,9 @@ No `sam init` o diretório da função se chama `hello_world`; renomeei para `gu
 
 ## Como rodar
 
-Pré-requisitos: Docker Desktop aberto, SAM CLI e Python 3.12. No Windows, usar Git Bash ou WSL.
+Pré-requisitos: Docker Desktop aberto, SAM CLI e Python para os testes unitários. No Windows, usar Git Bash ou WSL.
+
+Como o Python 3.12 não está instalado na minha máquina, uso `sam build --use-container`, que faz o build dentro de um container Docker com Python 3.12. Quem tem o 3.12 pode usar `sam build`. No Git Bash do Windows, o `sam` é um `.cmd`; criei a função `sam() { cmd //c sam "$@"; }` no `~/.bashrc` para chamá-lo.
 
 ```bash
 git clone <URL deste repositório>
@@ -85,7 +87,7 @@ python scripts/custo.py
 
 ```bash
 ./scripts/gerar-eventos.sh
-sam build
+sam build --use-container
 { time sam local invoke -e events/pedido.json; } 2>&1 | tee evidencias/03-invoke-1.txt
 { time sam local invoke -e events/pedido.json; } 2>&1 | tee evidencias/04-invoke-2.txt
 ```
@@ -127,7 +129,7 @@ Com o `Timeout: 3` do template, com o `start-api` rodando:
 Depois, editar o `Timeout` em `Globals` do `template.yaml` para `10`, reconstruir e subir de novo:
 
 ```bash
-sam build
+sam build --use-container
 sam local start-api
 ```
 
@@ -141,12 +143,12 @@ Também dá para ver o erro direto na invocação por evento: `sam local invoke 
 
 | Experimento | Resultado |
 |---|---|
-| `sam local invoke`, 1ª vez | <<PREENCHER: tempo total e, no REPORT, Duration e Init Duration>> |
-| `sam local invoke`, 2ª vez | <<PREENCHER>> |
-| `start-api` sem `--warm-containers`, 3 chamadas | `invocacaoNesteAmbiente`: <<PREENCHER: ex. 1, 1, 1>> |
-| `start-api --warm-containers LAZY`, 3 chamadas | `invocacaoNesteAmbiente`: <<PREENCHER: ex. 1, 2, 3>> |
-| `demorar: true` com Timeout 3 | <<PREENCHER: mensagem de erro e código HTTP>> |
-| `demorar: true` com Timeout 10 | <<PREENCHER: código HTTP e tempo total, perto de 5 s>> |
+| `sam local invoke`, 1ª vez | total 36,2 s (a imagem do runtime foi montada nesta vez); Duration 162,79 ms; Init Duration 0,06 ms |
+| `sam local invoke`, 2ª vez | total 15,9 s; Duration 225,29 ms; Init Duration 0,21 ms; contador voltou a 1 e o `ambienteId` mudou |
+| `start-api` sem `--warm-containers`, 3 chamadas | `invocacaoNesteAmbiente`: 1, 1, 1 (um `ambienteId` diferente em cada chamada; 7,7 s, 4,4 s e 4,3 s) |
+| `start-api --warm-containers LAZY`, 3 chamadas | `invocacaoNesteAmbiente`: 1, 2, 3 (mesmo `ambienteId`; 6,9 s, 3,1 s e 3,1 s) |
+| `demorar: true` com Timeout 3 | HTTP 502 `{"message":"Internal server error"}`; no servidor, `Function 'GuiaTransporteFunction' timed out after 3 seconds`, com Duration de 3000 ms |
+| `demorar: true` com Timeout 10 | HTTP 201 com a guia, em 11,9 s no total (5 s de espera da função mais o tempo de subir o container) |
 
 ## Respostas
 
@@ -154,17 +156,17 @@ Também dá para ver o erro direto na invocação por evento: `sam local invoke 
 
 Num ambiente novo, antes de a função rodar o Lambda precisa preparar tudo: criar o ambiente isolado (aqui, um container Docker), baixar o código, iniciar o runtime do Python e executar o código que fica fora do `lambda_handler` (os `import`s, o `contador = 0`, a geração do `AMBIENTE_ID`). Isso é a fase de **Init**, e o tempo dela aparece como `Init Duration` no log. Só depois vem a fase de **Invoke**, que executa o `lambda_handler`. Esse conjunto é o *cold start*.
 
-Na primeira vez no meu computador também entrou o custo de o Docker baixar a imagem do runtime e subir o primeiro container. <<PREENCHER: com os meus números, ex. "a 1ª levou X s e a 2ª Y s">>. Um detalhe que observei: o `sam local invoke` cria um container novo a cada comando, então a segunda execução também fez Init. Ela foi mais rápida porque a imagem já estava no cache do Docker, e não porque o ambiente foi reaproveitado. O reaproveitamento de verdade (*warm start*) só aparece com o `start-api --warm-containers`, no experimento seguinte. Na nuvem, o reaproveitamento é o que faz a segunda chamada pular o Init.
+Na primeira vez no meu computador também entrou o custo de o Docker baixar a imagem do runtime e subir o primeiro container. Medi 36,2 s na primeira invocação e 15,9 s na segunda; na primeira, o SAM avisou `Local image was not found` e montou a imagem. O `Init Duration` que o emulador mostra ficou em 0,06 ms e 0,21 ms, valores que não representam um cold start de verdade: o tempo de preparar o ambiente aqui aparece no tempo total, e não nesse campo. Na nuvem o Init apareceria nos logs do CloudWatch. Um detalhe que observei: o `sam local invoke` cria um container novo a cada comando, então a segunda execução também fez Init. Ela foi mais rápida porque a imagem já estava no cache do Docker, e não porque o ambiente foi reaproveitado. O reaproveitamento de verdade (*warm start*) só aparece com o `start-api --warm-containers`, no experimento seguinte. Na nuvem, o reaproveitamento é o que faz a segunda chamada pular o Init.
 
 **2. O que o campo `invocacaoNesteAmbiente` mostrou com e sem `--warm-containers`? O que isso diz sobre guardar estado numa variável global?**
 
-Sem `--warm-containers`, o SAM sobe um container novo para cada requisição, então o contador voltou a 1 em todas as chamadas (<<PREENCHER: valores observados>>). Com `--warm-containers LAZY`, o container criado na primeira chamada foi mantido e as três chamadas seguintes o reaproveitaram: o contador subiu <<PREENCHER: valores observados, ex. 1, 2, 3>> e o `ambienteId` ficou o mesmo.
+Sem `--warm-containers`, o SAM sobe um container novo para cada requisição, então o contador voltou a 1 em todas as chamadas (1, 1, 1, cada uma com um `ambienteId` diferente). Com `--warm-containers LAZY`, o container criado na primeira chamada foi mantido e as três chamadas seguintes o reaproveitaram: o contador subiu 1, 2, 3 e o `ambienteId` ficou o mesmo.
 
 Isso mostra que a variável global **só sobrevive se o ambiente for reaproveitado**, e a plataforma não garante isso: o ambiente pode ser descartado a qualquer momento, e chamadas simultâneas caem em ambientes diferentes, cada um com o seu contador. Por isso a variável global serve para *cache* (conexão com banco, configuração carregada uma vez), nunca para estado do negócio. O que precisa persistir, como o número de guias emitidas, vai para fora da função: banco de dados, DynamoDB, S3 ou cache externo.
 
 **3. O que aconteceu com `demorar = true`? Qual é o tempo máximo de uma execução no Lambda e o que fazer com um trabalho mais longo?**
 
-A função dorme 5 s, mas o `Timeout` do template é 3 s. Passados os 3 s o Lambda interrompeu a execução e devolveu erro: <<PREENCHER: mensagem e código HTTP observados, ex. "timed out after 3 seconds" e 502>>. A guia não foi devolvida. Com `Timeout` em 10 a função terminou em cerca de 5 s e respondeu `201`.
+A função dorme 5 s, mas o `Timeout` do template é 3 s. Passados os 3 s o Lambda interrompeu a execução e devolveu erro: o servidor registrou `Function 'GuiaTransporteFunction' timed out after 3 seconds`, com Duration de 3000 ms, e o cliente recebeu **HTTP 502** (`Internal server error`). A guia não foi devolvida. Com `Timeout` em 10 a função terminou os seus 5 s de espera e respondeu `201` (11,9 s no total, contando a criação do container).
 
 O tempo máximo de uma execução no Lambda é de **15 minutos (900 s)**, e o `Timeout` é configurável de 1 s até esse limite. Para um trabalho mais longo, a saída é quebrar o trabalho em partes menores, encadeadas por fila (SQS) ou orquestradas pelo Step Functions, ou então levar o trabalho para um serviço sem esse limite, como containers (ECS/Fargate) ou AWS Batch. Quando a função é chamada por HTTP, vale responder logo (`202 Accepted`) e processar em segundo plano, porque o API Gateway também limita o tempo de espera da resposta (29 s por padrão).
 
@@ -203,7 +205,7 @@ Vídeo (até 3 minutos, gravação de tela): <<PREENCHER: link do vídeo>>
 
 - **Ferramenta:** Claude (Anthropic).
 - **Finalidade:** apoio para estruturar o projeto, escrever o handler com as validações extras, os testes unitários, os scripts auxiliares e o primeiro rascunho deste README.
-- **Como validei:** <<CONFIRMAR ANTES DE ENTREGAR: só deixe cada item se for verdade>> rodei os 21 testes unitários e eles passaram; executei na minha máquina todos os comandos do SAM descritos acima e as saídas em `evidencias/` são as que obtive; refiz a conta de custo à mão e conferi com `scripts/custo.py`; li o código do handler e consigo explicá-lo.
+- **Como validei:** rodei os 21 testes unitários e eles passaram; executei na minha máquina todos os comandos do SAM descritos acima e as saídas em `evidencias/` são as que obtive; conferi a conta de custo com `scripts/custo.py`; li o código do handler e consigo explicá-lo.
 
 ## Referências
 

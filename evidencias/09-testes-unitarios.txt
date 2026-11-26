@@ -1,0 +1,26 @@
+test_acentos_nao_sao_escapados (test_app.GuiaDeTransporteTest.test_acentos_nao_sao_escapados) ... ok
+test_ambiente_novo_zera_contador_e_muda_de_id (test_app.GuiaDeTransporteTest.test_ambiente_novo_zera_contador_e_muda_de_id) ... ok
+test_base64_invalido_devolve_400 (test_app.GuiaDeTransporteTest.test_base64_invalido_devolve_400) ... ok
+test_bolsas_precisa_ser_lista_de_textos (test_app.GuiaDeTransporteTest.test_bolsas_precisa_ser_lista_de_textos) ... ok
+test_contador_cresce_no_mesmo_ambiente (test_app.GuiaDeTransporteTest.test_contador_cresce_no_mesmo_ambiente) ... ok
+test_contador_tambem_conta_chamadas_invalidas (test_app.GuiaDeTransporteTest.test_contador_tambem_conta_chamadas_invalidas) ... ok
+test_corpo_ausente_devolve_400 (test_app.GuiaDeTransporteTest.test_corpo_ausente_devolve_400) ... ok
+test_corpo_em_base64_e_decodificado (test_app.GuiaDeTransporteTest.test_corpo_em_base64_e_decodificado) ... ok
+test_demorar_dorme_cinco_segundos (test_app.GuiaDeTransporteTest.test_demorar_dorme_cinco_segundos) ... ok
+test_evento_sem_chave_body_devolve_400 (test_app.GuiaDeTransporteTest.test_evento_sem_chave_body_devolve_400) ... ok
+test_gera_guia_com_todos_os_campos (test_app.GuiaDeTransporteTest.test_gera_guia_com_todos_os_campos) ... ok
+test_hospital_e_bolsas_sao_opcionais (test_app.GuiaDeTransporteTest.test_hospital_e_bolsas_sao_opcionais) ... ok
+test_json_malformado_devolve_400 (test_app.GuiaDeTransporteTest.test_json_malformado_devolve_400) ... ok
+test_json_que_nao_e_objeto_devolve_400 (test_app.GuiaDeTransporteTest.test_json_que_nao_e_objeto_devolve_400) ... ok
+test_mesmo_ambiente_mantem_o_id (test_app.GuiaDeTransporteTest.test_mesmo_ambiente_mantem_o_id) ... ok
+test_pedido_invalido_nao_dorme_mesmo_com_demorar (test_app.GuiaDeTransporteTest.test_pedido_invalido_nao_dorme_mesmo_com_demorar) ... ok
+test_requisicao_id_vazio_ou_nao_texto_devolve_400 (test_app.GuiaDeTransporteTest.test_requisicao_id_vazio_ou_nao_texto_devolve_400) ... ok
+test_resposta_declara_json (test_app.GuiaDeTransporteTest.test_resposta_declara_json) ... ok
+test_sem_demorar_nao_dorme (test_app.GuiaDeTransporteTest.test_sem_demorar_nao_dorme) ... ok
+test_sem_requisicao_id_devolve_400 (test_app.GuiaDeTransporteTest.test_sem_requisicao_id_devolve_400) ... ok
+test_tempo_de_espera_pode_ser_configurado_por_variavel_de_ambiente (test_app.GuiaDeTransporteTest.test_tempo_de_espera_pode_ser_configurado_por_variavel_de_ambiente) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.029s
+
+OK

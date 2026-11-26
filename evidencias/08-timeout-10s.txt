@@ -1,0 +1,2 @@
+{"guia": "G-R-003", "requisicaoId": "R-003", "hospital": null, "bolsas": [], "totalBolsas": 0, "geradaEm": "2026-11-26T03:40:56.774305+00:00", "invocacaoNesteAmbiente": 1, "ambienteId": "3b080f44-8655-488c-a539-3a7bfae438e5"}
+HTTP 201 em 11.861187s

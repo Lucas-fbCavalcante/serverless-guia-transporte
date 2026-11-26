@@ -1,0 +1,4 @@
+Requisições: 1 milhão x US$ 0.20 = US$ 0.2000
+Duração: 0.125 GB x 0.1 s x 1,000,000 = 12,500 GB-s
+Duração: 12,500 GB-s x US$ 0.0000166667 = US$ 0.2083
+Total sem faixa gratuita: US$ 0.4083

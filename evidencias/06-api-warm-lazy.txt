@@ -1,0 +1,6 @@
+{"guia": "G-R-002", "requisicaoId": "R-002", "hospital": "H-Caruaru", "bolsas": [], "totalBolsas": 0, "geradaEm": "2026-11-26T03:32:59.738043+00:00", "invocacaoNesteAmbiente": 1, "ambienteId": "d9ab5cc1-92c5-4c25-a401-05cd910071c1"}
+HTTP 201 em 6.852583s
+{"guia": "G-R-002", "requisicaoId": "R-002", "hospital": "H-Caruaru", "bolsas": [], "totalBolsas": 0, "geradaEm": "2026-11-26T03:33:10.301492+00:00", "invocacaoNesteAmbiente": 2, "ambienteId": "d9ab5cc1-92c5-4c25-a401-05cd910071c1"}
+HTTP 201 em 3.111296s
+{"guia": "G-R-002", "requisicaoId": "R-002", "hospital": "H-Caruaru", "bolsas": [], "totalBolsas": 0, "geradaEm": "2026-11-26T03:33:20.325869+00:00", "invocacaoNesteAmbiente": 3, "ambienteId": "d9ab5cc1-92c5-4c25-a401-05cd910071c1"}
+HTTP 201 em 3.118353s
