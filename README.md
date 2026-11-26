@@ -199,7 +199,7 @@ A conta é reproduzida por `python scripts/custo.py`. Ela não considera a faixa
 
 Em `evidencias/`: versões das ferramentas, `sam build`, as duas invocações com os tempos, as chamadas HTTP com e sem `--warm-containers`, o erro de tempo limite com `Timeout` 3 e a execução com `Timeout` 10, os testes unitários e a conta de custo. A lista dos arquivos está em [evidencias/LEIAME.md](evidencias/LEIAME.md).
 
-Vídeo (até 3 minutos, gravação de tela): <<PREENCHER: link do vídeo>>
+Vídeo (até 3 minutos, gravação de tela): <<PREENCHER: [link do vídeo](https://youtu.be/NIHCBTZ9aoo)>>
 
 ## Uso de IA
 
